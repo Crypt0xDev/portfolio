@@ -14,7 +14,6 @@ import { cn } from '@/lib/utils';
 import { serviceProfileGet } from './services';
 import { UiProfileParticles, UiProfilePortrait, UiProfileRole } from './ui';
 
-/** Orden de la entrada escalonada (ver .hero-in en globals.css). */
 const order = (i: number) => ({ '--i': i }) as CSSProperties;
 
 export function UiProfilePage() {
@@ -71,7 +70,11 @@ export function UiProfilePage() {
         </p>
 
         <div className="hero-in mt-8 flex flex-wrap gap-3" style={order(5)}>
-          <a ref={primaryRef} href="#proyectos" className={cn(buttonVariants({ size: 'pill-lg' }), 'group')}>
+          <a
+            ref={primaryRef}
+            href="#proyectos"
+            className={cn(buttonVariants({ size: 'pill-lg' }), 'group')}
+          >
             {t.viewProjects}
             <ArrowDown
               className="h-4 w-4 transition-transform group-hover:translate-y-0.5"
@@ -86,7 +89,10 @@ export function UiProfilePage() {
             <UiGitHubIcon className="h-4 w-4" /> GitHub
           </UiExternalLink>
           {profile.cv && (
-            <UiCvLink href={profile.cv} className={buttonVariants({ variant: 'line', size: 'pill-lg' })} />
+            <UiCvLink
+              href={profile.cv}
+              className={buttonVariants({ variant: 'line', size: 'pill-lg' })}
+            />
           )}
           {profile.links.linkedin && (
             <UiExternalLink
@@ -105,7 +111,7 @@ export function UiProfilePage() {
 
       <UiProfilePortrait
         name={profile.name}
-        className="hero-rise order-first max-w-[14rem] sm:max-w-[18rem] lg:order-none lg:max-w-[20rem] xl:max-w-[24rem] 2xl:max-w-[26rem]"
+        className="hero-rise order-first max-w-56 sm:max-w-[18rem] lg:order-0 lg:max-w-[20rem] xl:max-w-[24rem] 2xl:max-w-104"
         style={order(2)}
       />
     </section>
