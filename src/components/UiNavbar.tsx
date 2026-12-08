@@ -2,14 +2,12 @@
 
 import { AnimatePresence, motion } from 'motion/react';
 import { Moon, Sun } from 'lucide-react';
-import { useLang } from '@/i18n';
-import { useTheme } from '@/theme';
+import { SECTION_IDS, type SectionId } from '@/config/constants';
+import { UiLogo } from '@/components/UiLogo';
+import { useTheme } from '@/hooks';
+import { useLang } from '@/lib/i18n';
 
-/** Secciones de la página, en orden de lectura. Cada una es un ancla (#id) que se puede compartir. */
-export const sectionIds = ['inicio', 'proyectos', 'formacion', 'sobre-mi', 'contacto'] as const;
-export type SectionId = (typeof sectionIds)[number];
-
-export function Navbar({ active }: { active: SectionId }) {
+export function UiNavbar({ active }: { active: SectionId }) {
   const { t, lang, setLang } = useLang();
   const { theme, toggle } = useTheme();
   const other = lang === 'es' ? 'en' : 'es';
@@ -18,20 +16,25 @@ export function Navbar({ active }: { active: SectionId }) {
     <header className="fixed inset-x-0 top-3 z-50 flex justify-center px-2 sm:top-4 sm:px-4">
       <nav
         aria-label={t.menuLabel}
-        className="glass flex max-w-full items-center gap-0.5 rounded-full border border-white/10 p-1 sm:gap-1 sm:p-1.5"
+        className="glass relative flex max-w-full items-center gap-0.5 rounded-full border border-white/10 p-1 sm:gap-1 sm:p-1.5"
       >
-        {sectionIds.map((id) => {
+        {SECTION_IDS.map((id) => {
           const isActive = active === id;
+          const isHome = id === 'inicio';
           return (
             <a
               key={id}
               href={`#${id}`}
               aria-current={isActive ? 'location' : undefined}
-              className={`relative whitespace-nowrap rounded-full px-2 py-2 text-xs font-medium transition-colors sm:px-3.5 sm:text-sm ${
-                id === 'inicio' ? 'hidden sm:block' : ''
-              } ${isActive ? 'text-white' : 'text-(--muted) hover:text-white'}`}
+              aria-label={isHome ? t.nav[id] : undefined}
+              className={`relative whitespace-nowrap rounded-full text-xs font-medium transition-colors sm:text-sm ${
+                isHome
+                  ? 'group/logo hidden size-9 items-center justify-center sm:flex'
+                  : id === 'habilidades'
+                    ? 'hidden px-3.5 py-2 md:inline-block'
+                    : 'px-2 py-2 sm:px-3.5'
+              } ${isActive ? 'text-white' : 'text-(--text-muted) hover:text-white'}`}
             >
-              {/* La píldora se desliza a la sección visible */}
               {isActive && (
                 <motion.span
                   layoutId="nav-pill"
@@ -39,7 +42,11 @@ export function Navbar({ active }: { active: SectionId }) {
                   transition={{ type: 'spring', stiffness: 420, damping: 36 }}
                 />
               )}
-              {t.nav[id]}
+              {isHome ? (
+                <UiLogo className="size-6 transition-transform duration-300 group-hover/logo:-rotate-6 group-hover/logo:scale-110" />
+              ) : (
+                t.nav[id]
+              )}
             </a>
           );
         })}
@@ -52,7 +59,7 @@ export function Navbar({ active }: { active: SectionId }) {
           aria-label={t.switchLang}
           title={t.switchLang}
           lang={other}
-          className="inline-flex h-9 min-w-9 items-center justify-center rounded-full font-mono text-xs uppercase text-(--muted) transition hover:bg-white/10 hover:text-white"
+          className="inline-flex h-9 min-w-9 items-center justify-center rounded-full font-mono text-xs uppercase text-(--text-muted) transition hover:bg-white/10 hover:text-white"
         >
           {other}
         </button>
@@ -62,7 +69,7 @@ export function Navbar({ active }: { active: SectionId }) {
           onClick={toggle}
           aria-label={theme === 'dark' ? t.themeToLight : t.themeToDark}
           title={theme === 'dark' ? t.themeToLight : t.themeToDark}
-          className="relative inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-full text-(--muted) transition hover:bg-white/10 hover:text-white"
+          className="relative inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-full text-(--text-muted) transition hover:bg-white/10 hover:text-white"
         >
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
@@ -81,6 +88,11 @@ export function Navbar({ active }: { active: SectionId }) {
             </motion.span>
           </AnimatePresence>
         </button>
+
+        <span
+          aria-hidden="true"
+          className="scroll-progress pointer-events-none absolute inset-x-6 -bottom-px h-0.5 rounded-full bg-linear-to-r from-(--brand) to-(--brand-2)"
+        />
       </nav>
     </header>
   );
