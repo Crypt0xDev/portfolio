@@ -1,21 +1,20 @@
 'use client';
 
 import { useCallback, useSyncExternalStore } from 'react';
+import { EVENTS, STORAGE_KEYS } from '@/config/constants';
 
 export type Theme = 'light' | 'dark';
 
-const THEME_EVENT = 'themechange';
-
 function subscribe(cb: () => void) {
   function onStorage(e: StorageEvent) {
-    if (e.key !== 'theme' || (e.newValue !== 'light' && e.newValue !== 'dark')) return;
+    if (e.key !== STORAGE_KEYS.theme || (e.newValue !== 'light' && e.newValue !== 'dark')) return;
     document.documentElement.setAttribute('data-theme', e.newValue);
     cb();
   }
-  window.addEventListener(THEME_EVENT, cb);
+  window.addEventListener(EVENTS.theme, cb);
   window.addEventListener('storage', onStorage);
   return () => {
-    window.removeEventListener(THEME_EVENT, cb);
+    window.removeEventListener(EVENTS.theme, cb);
     window.removeEventListener('storage', onStorage);
   };
 }
@@ -30,9 +29,9 @@ export function useTheme() {
   const setTheme = useCallback((t: Theme) => {
     document.documentElement.setAttribute('data-theme', t);
     try {
-      localStorage.setItem('theme', t);
+      localStorage.setItem(STORAGE_KEYS.theme, t);
     } catch {}
-    window.dispatchEvent(new Event(THEME_EVENT));
+    window.dispatchEvent(new Event(EVENTS.theme));
   }, []);
 
   const toggle = useCallback(() => {
