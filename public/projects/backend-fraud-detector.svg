@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="#0b0d14"/>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <rect x="40" y="40" width="560" height="380" rx="20" fill="#11131c" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+  <circle cx="72" cy="72" r="7" fill="#f87171"/>
+  <circle cx="96" cy="72" r="7" fill="#fbbf24"/>
+  <circle cx="120" cy="72" r="7" fill="#34d399"/>
+  <text x="150" y="78" fill="#fff" fill-opacity="0.85" font-size="18" font-family="ui-monospace, Consolas, monospace">Backend Fraud Detector</text>
+  <rect x="508" y="54" width="62" height="28" rx="9" fill="#3b82f6" fill-opacity="0.22" stroke="#3b82f6" stroke-opacity="0.5"/>
+  <g transform="translate(530 58) scale(0.75)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/></g>
+  <line x1="40" y1="96" x2="600" y2="96" stroke="#fff" stroke-opacity="0.08"/>
+  
+  <rect x="60" y="110" width="520" height="290" rx="16" fill="#ffffff" fill-opacity="0.04"/>
+  <rect x="150" y="262.5" width="22" height="67.5" rx="6" fill="url(#bar)" opacity="0.7525000000000001"/>
+  <rect x="198" y="225" width="22" height="105" rx="6" fill="url(#bar)" opacity="0.865"/>
+  <rect x="246" y="247.5" width="22" height="82.5" rx="6" fill="url(#bar)" opacity="0.7975000000000001"/>
+  <rect x="294" y="195" width="22" height="135" rx="6" fill="url(#bar)" opacity="0.9550000000000001"/>
+  <rect x="342" y="237" width="22" height="93" rx="6" fill="url(#bar)" opacity="0.8290000000000001"/>
+  <rect x="390" y="210" width="22" height="120" rx="6" fill="url(#bar)" opacity="0.9100000000000001"/>
+  <rect x="438" y="255" width="22" height="75" rx="6" fill="url(#bar)" opacity="0.775"/>
+  <rect x="486" y="219" width="22" height="111" rx="6" fill="url(#bar)" opacity="0.883"/>
+  <polyline points="150,268.5 198,207 246,253.5 294,177 342,243 390,192 438,261 486,201" fill="none" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="84" y="140" width="110" height="10" rx="5" fill="#fff" fill-opacity="0.25"/>
+  <rect x="84" y="162" width="70" height="10" rx="5" fill="#fff" fill-opacity="0.15"/>
+  <rect x="84" y="184" width="90" height="10" rx="5" fill="#fff" fill-opacity="0.15"/>
+  <rect x="60" y="422" width="105" height="30" rx="15" fill="#3b82f6" fill-opacity="0.2"/><text x="112.5" y="442" text-anchor="middle" fill="#fff" fill-opacity="0.9" font-size="16" font-family="ui-monospace, Consolas, monospace">FastAPI</text><rect x="177" y="422" width="160" height="30" rx="15" fill="#3b82f6" fill-opacity="0.2"/><text x="257" y="442" text-anchor="middle" fill="#fff" fill-opacity="0.9" font-size="16" font-family="ui-monospace, Consolas, monospace">scikit-learn</text><rect x="349" y="422" width="105" height="30" rx="15" fill="#3b82f6" fill-opacity="0.2"/><text x="401.5" y="442" text-anchor="middle" fill="#fff" fill-opacity="0.9" font-size="16" font-family="ui-monospace, Consolas, monospace">XGBoost</text>
+</svg>

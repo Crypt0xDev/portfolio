@@ -1,36 +1,15 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portafolio de Alexis
 
-## Getting Started
+Portafolio bilingüe de desarrollo web. Los proyectos y sus enlaces se editan en `src/data/content.ts`.
 
-First, run the development server:
+## Contacto y dominio
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+En la raíz del proyecto, crea `.env.local` y copia estas líneas. Reemplaza cada ejemplo por el dato que quieras publicar. Las líneas que empiezan con `#` son comentarios. Quita el `#` únicamente de las que hayas completado.
+
+```dotenv
+# NEXT_PUBLIC_CONTACT_EMAIL=alexis@example.com
+# NEXT_PUBLIC_LINKEDIN_URL=https://www.linkedin.com/in/tu-perfil
+# NEXT_PUBLIC_SITE_URL=https://portafolio.example.com
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Reinicia `npm run dev` para ver los cambios. Para publicar, define las mismas variables en el alojamiento antes de ejecutar `npm run build`. Mientras falten el correo y LinkedIn, se muestra el perfil público de GitHub. El dominio alimenta la URL canónica y el mapa del sitio.
