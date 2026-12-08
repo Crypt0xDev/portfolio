@@ -1,10 +1,11 @@
-import { LangProvider } from '@/i18n';
-import { profile } from '@/data/content';
-import { themeScript } from '@/theme-script';
-import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { GOOGLE_SITE_VERIFICATION, SITE_URL, THEME_COLORS } from '@/config/constants';
+import { LangProvider } from '@/lib/i18n';
+import { SEO_DESCRIPTION, SEO_KEYWORDS, SEO_TITLE, seoJsonLdScript } from '@/lib/seo';
+import { themeScript } from '@/lib/themeScript';
+import { serviceProfileGet } from './modules/profile/services';
+import type { Metadata, Viewport } from 'next';
+import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
 import './globals.css';
-import { siteUrl } from '@/data/site-url';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -16,34 +17,63 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 });
 
-const title = 'Alexis | Desarrollo web y proyectos';
-const description = 'Portafolio de Alexis, estudiante de Ingeniería de Sistemas e Informática de la UNSM. Proyectos web con React y TypeScript, formación y código público.';
+const instrumentSerif = Instrument_Serif({
+  variable: '--font-instrument-serif',
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+});
+
+const profile = serviceProfileGet();
 
 export const metadata: Metadata = {
-  metadataBase: siteUrl ? new URL(siteUrl) : undefined,
-  title,
-  description,
-  alternates: siteUrl ? { canonical: siteUrl } : undefined,
-  robots: { index: true, follow: true },
+  metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
+  title: { default: SEO_TITLE, template: `%s | ${profile.name}` },
+  description: SEO_DESCRIPTION,
+  applicationName: `${profile.name} · Portafolio`,
+  authors: [{ name: profile.name, url: profile.links.github }],
+  creator: profile.name,
+  publisher: profile.name,
+  keywords: SEO_KEYWORDS,
+  category: 'technology',
+  alternates: { canonical: '/' },
+  formatDetection: { telephone: false, address: false, email: false },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
+  verification: GOOGLE_SITE_VERIFICATION ? { google: GOOGLE_SITE_VERIFICATION } : undefined,
   openGraph: {
-    type: 'website',
-    url: siteUrl,
-    title,
-    description,
-    siteName: 'Alexis',
+    type: 'profile',
+    url: '/',
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
+    siteName: `${profile.name} · Portafolio`,
     locale: 'es_PE',
     alternateLocale: ['en_US'],
+    firstName: profile.name,
+    username: 'Crypt0xDev',
   },
-  twitter: { card: 'summary_large_image', title, description },
+  twitter: {
+    card: 'summary_large_image',
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
+  },
 };
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: profile.name,
-  url: siteUrl,
-  description: profile.role.es,
-  sameAs: [profile.links.github, profile.links.linkedin].filter(Boolean),
+export const viewport: Viewport = {
+  colorScheme: 'dark light',
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: THEME_COLORS.dark },
+    { media: '(prefers-color-scheme: light)', color: THEME_COLORS.light },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
@@ -52,16 +82,15 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       lang="es"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <head>
-        {/* Aplica el tema antes de pintar para que no parpadee */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-full flex flex-col">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+          dangerouslySetInnerHTML={{ __html: seoJsonLdScript() }}
         />
         <LangProvider>{children}</LangProvider>
       </body>
