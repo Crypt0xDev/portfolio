@@ -1,88 +1,6 @@
-export type Lang = 'es' | 'en';
-export type Localized<T> = Record<Lang, T>;
+import type { TypeProject } from '../type';
 
-export const profile = {
-  name: 'Alexis',
-  role: {
-    es: 'Desarrollador web en formación',
-    en: 'Student web developer',
-  } as Localized<string>,
-  school: {
-    es: 'Ingeniería de Sistemas e Informática · UNSM, Perú',
-    en: 'Systems and Computer Engineering · UNSM, Peru',
-  } as Localized<string>,
-  headline: {
-    es: 'Estudio Ingeniería de Sistemas e Informática en la Universidad Nacional de San Martín, en Perú.',
-    en: 'I study Systems and Computer Engineering at Universidad Nacional de San Martín in Peru.',
-  } as Localized<string>,
-  intro: {
-    es: 'Desarrollo aplicaciones web con React y TypeScript; la que más me gusta explicar es Fraud Detector, un panel que muestra por qué una transacción parece fraude.',
-    en: 'I build web apps with React and TypeScript. The one I most enjoy explaining is Fraud Detector, a dashboard that shows why a transaction looks like fraud.',
-  } as Localized<string>,
-  available: true,
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || '',
-  links: {
-    github: 'https://github.com/Crypt0xDev',
-    linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL?.trim() || '',
-  },
-};
-
-export const about: Localized<string[]> = {
-  es: [
-    'Me gusta entender cómo funciona algo y poder explicárselo a otra persona. Por eso dividí **Fraud Detector** en tres repositorios: el frontend, la API y el entrenamiento del modelo. Así puedo mostrar qué datos entran, qué devuelve el modelo y cómo lo presenta el panel.',
-    'En **Crypt0xDev Platform** publico mis writeups y notas de laboratorio de seguridad, en español e inglés. Escribirlos me obliga a ordenar lo que aprendo.',
-    'Ahora sigo estudiando seguridad de aplicaciones web y busco prácticas o un primer proyecto donde pueda aportar en frontend.',
-  ],
-  en: [
-    'I like understanding how something works well enough to explain it to someone else. That’s why I split **Fraud Detector** into three repositories: the frontend, the API and the model training. That way I can show what data goes in, what the model returns and how the dashboard presents it.',
-    'On **Crypt0xDev Platform** I publish my security writeups and lab notes in Spanish and English. Writing them forces me to organize what I learn.',
-    'I’m still studying web application security, and I’m looking for an internship or a first project where I can contribute on the frontend.',
-  ],
-};
-
-export type Certificate = {
-  name: string;
-  issuer: string;
-  status: 'obtenido' | 'en curso';
-  year?: string;
-  image?: string;
-  description?: Localized<string>;
-  /** Periodo confirmado en el certificado. */
-  period?: Localized<string>;
-};
-export const certificates: Certificate[] = [
-  {
-    name: 'Programación Web con Laravel 10',
-    issuer: 'CTI · UNSM',
-    status: 'obtenido',
-    year: '2026',
-    image: '/certificates/laravel-10.jpg',
-    period: { es: 'Julio – agosto 2026 · 80 horas', en: 'July – August 2026 · 80 hours' },
-    description: {
-      es: 'Taller de 80 horas sobre desarrollo web con Laravel 10 en el CTI de la UNSM, de julio a agosto de 2026.',
-      en: '80-hour workshop on web development with Laravel 10 at the CTI of UNSM, from July to August 2026.',
-    },
-  },
-];
-
-export const projects: {
-  title: string;
-  category: Localized<string>;
-  categoryKey: 'Frontend' | 'Full stack' | 'IA / ML';
-  description: Localized<string>;
-  tags: string[];
-  href?: string;
-  related?: { label: Localized<string>; note?: Localized<string>; href: string }[];
-  demo: string;
-  accent: string;
-  /** Proyecto que se muestra primero, con evidencia ampliada. */
-  featured?: boolean;
-  /** Captura real del proyecto (si no hay, se usa la ilustración). */
-  screenshot?: string;
-  highlights?: Localized<string[]>;
-  codeNote?: Localized<string>;
-  demoNote?: Localized<string>;
-}[] = [
+const projects: TypeProject[] = [
   {
     title: 'Fraud Detector',
     category: { es: 'IA / ML', en: 'AI / ML' },
@@ -101,7 +19,10 @@ export const projects: {
       },
       {
         label: { es: 'Ver entrenamiento', en: 'View training' },
-        note: { es: 'Cómo se entrenó y evaluó XGBoost', en: 'How the XGBoost model was trained and evaluated' },
+        note: {
+          es: 'Cómo se entrenó y evaluó XGBoost',
+          en: 'How the XGBoost model was trained and evaluated',
+        },
         href: 'https://github.com/Crypt0xDev/ml-fraud-training',
       },
     ],
@@ -210,12 +131,7 @@ export const projects: {
   },
 ];
 
-export const skills: { name: string; logo: string }[] = [
-  { name: 'React', logo: '/logos/react.svg' },
-  { name: 'TypeScript', logo: '/logos/typescript.svg' },
-  { name: 'Next.js', logo: '/logos/nextjs.svg' },
-  { name: 'Astro', logo: '/logos/astro.svg' },
-  { name: 'Tailwind CSS', logo: '/logos/tailwind.svg' },
-  { name: 'FastAPI', logo: '/logos/fastapi.svg' },
-  { name: 'Laravel', logo: '/logos/laravel.svg' },
-];
+export function serviceProjectList(filter?: { featured?: boolean }) {
+  if (filter?.featured === undefined) return projects;
+  return projects.filter((p) => Boolean(p.featured) === filter.featured);
+}
